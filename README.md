@@ -1,4 +1,6 @@
+
 # Arranger: Curve Button on Automation Selections
+https://github.com/user-attachments/assets/b7635562-e925-407c-a0f4-f72006953b8d
 
 Fills a time selection on an arranger automation lane with a curve. Select a time range on an automation lane and two buttons appear in the selection's top-right corner: the curve button (**+**) and a dice.
 
