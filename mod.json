@@ -6,7 +6,7 @@
     "area": "Arranger",
     "version": "0.1.0",
     "author": "panamatsu",
-    "description": "Puts a + button on a time selection in an arranger automation lane: it opens the pop-up browser on curves, as an automation slot's + does in the clip launcher",
+    "description": "Adds a curve button and a dice to a time selection on an arranger automation lane: pick a curve in the pop-up browser or get a random one, as automation points or, with Alt, as an automation clip",
     "documentation": "readme",
     "homepage": "https://github.com/panamatsu/arranger-automation-curve-button"
   },
