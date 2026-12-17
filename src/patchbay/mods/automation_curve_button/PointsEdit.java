@@ -23,6 +23,7 @@ import java.util.List;
  */
 final class PointsEdit {
     private static final double EPS = 1e-9;
+    private static final double OUTSIDE = 1e-6; // beats
 
     private PointsEdit() {
     }
@@ -55,11 +56,15 @@ final class PointsEdit {
         }
         if (overClips) clear(automation, start, end, options);
         double offset = start;
+        Double entry = levelAt(points, start, true); // the lane's level where the curve comes in
+        Double exit = levelAt(points, end, false); // and where it goes out
         removeInRange(points, start, end);
+        if (entry != null) insertAfterEqual(points, start, entry); // keep the level up to the start: a step there
         for (Point s : source) {
             hMP point = insertAfterEqual(points, offset + s.time(), s.value());
             if (point instanceof DEl p) p.MRY(s.curve()); // its curve
         }
+        if (exit != null) insertAfterEqual(points, end, exit); // and from the end on
         return null;
     }
 
@@ -80,6 +85,20 @@ final class PointsEdit {
         points.Hnt((YvI) point, index); // insert
         points.MRY((qae) point); // index it
         return point;
+    }
+
+    /**
+     * The lane's level just outside {@code time} (before it when {@code before}, else after it), as Bitwig evaluates
+     * the curve, or null when the lane has no points. Read just outside so a step left there by an earlier insertion
+     * gives the level around it, not the inserted curve's first or last value.
+     */
+    private static Double levelAt(PQT points, double time, boolean before) {
+        boolean any = false;
+        for (Object o : points.cfM()) if (o instanceof DEl) { any = true; break; }
+        if (!any) return null;
+        double at = before ? time - OUTSIDE : time + OUTSIDE;
+        double level = points.cfM(at, before, points.wGc()); // the curve's value there
+        return Double.isFinite(level) ? level : null;
     }
 
     private static void removeInRange(PQT points, double start, double end) {

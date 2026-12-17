@@ -4,7 +4,7 @@
     "id": "automation-curve-button",
     "name": "Arranger: Curve Button on Automation Selections",
     "area": "Arranger",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "author": "panamatsu",
     "description": "Adds a curve button and a dice to a time selection on an arranger automation lane: pick a curve in the pop-up browser or get a random one, as automation points or, with Alt, as an automation clip",
     "documentation": "readme",
